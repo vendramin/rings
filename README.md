@@ -11,10 +11,10 @@ at Vrije Universiteit Brussel.
 
 ## Compiling 
 
-- **`make`** — builds notes.pdf and dyslexic.pdf
-- **`make notes`** — just builds the original file
-- **`make solutions`** — builds the solutions to the exercises
-- **`make dyslexic`** — just builds the dyslexic version
+- **`make`** — build notes.pdf and dyslexic.pdf
+- **`make notes`** — just build the original file
+- **`make solutions`** — build the solutions to the exercises
+- **`make dyslexic`** — just build the dyslexic version
 - **`make clean`** — remove aux/log/idx files, keep the PDFs
 
 ## License
