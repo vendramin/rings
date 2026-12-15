@@ -143,7 +143,7 @@ Since $Q^{-1}$ is invertible,
 \[
 \ker\psi=\{vQ:v\in\ker\varphi\}.
 \]
-In particular, $\{e_1Q,\dots,e_lQ\}$ generate $\ker\psi$, and
+In particular, $\{e_1Q,\dots,e_lQ\}$ generates $\ker\psi$, and
 the $e_jQ$ are exactly the rows of $AQ$. 
 
 We want to find suitable matrices $P$ and $Q$ 
@@ -457,7 +457,7 @@ by $-1$:
 	0 & 13 & 3
 \end{pmatrix}.
 \]
-We perform the same procedure to the submatrix
+Apply the same procedure to the submatrix
 $\begin{pmatrix}10&4\\13&3\end{pmatrix}$.  We want the smallest entry in the
 upper-left position of this submatrix, which is position $(2,2)$ in the
 original matrix.  For that purpose, apply $R_1\leftrightarrow R_2$ and
@@ -504,7 +504,7 @@ S;
 > S eq P*A*Q;
 true
 \end{lstlisting}
-How to interpret the Smith normal form if the matrix is not a square matrix? 
+How should one interpret the Smith normal form if the matrix is not a square matrix? 
 %To understand 
 %the quotient \[
 %M=\Z^n/\langle e_1,\dots,e_m\rangle
@@ -722,7 +722,7 @@ $2n_1=0$, $2n_2=0$ and $44n_3=0$. Thus $M/K\simeq\Z\times (\Z/2)^2\times (\Z/44)
 		1 & -1 & 1\\
 		1 & 0 & 2
 	\end{pmatrix}$ and $b=\begin{pmatrix} -1 \\ 5\end{pmatrix}$. Let us solve
-	the linear system $AX=b$ in the integers. We need to compute
+	the linear system $AX=b$ in the integers. We need to compute the 
 	Smith normal form of $A$. For example, computer calculations show that
 	\[
 	P=\begin{pmatrix}
