@@ -68,8 +68,9 @@ $\rank(N)\leq\rank(F)$. In particular, $N$ is finitely generated.
   $\rank(N)=k+1\leq n$. Therefore $\rank(N)\leq\rank(F)$.
 \end{proof}
 
-The previous theorem also holds for infinite bases. However, 
-the proof requires the use of Zorn's lemma. 
+The freeness assertion of the previous theorem also holds
+for free modules with infinite bases. However, the proof
+uses Zorn's lemma.
 % reference?
 	
 % \begin{corollary}
@@ -111,7 +112,7 @@ Some exercises:
 \begin{exercise}
 \label{xca:rank}
     Let $R$ be a principal domain and 
-    let $M$ be a free $R$-module. If $S$ is a submodule of $M$ such that
+    let $M$ be a finitely generated free $R$-module. If $S$ is a submodule of $M$ such that
     $M/S$ is free, then $M\simeq S\oplus (M/S)$. Moreover,  
 	$S$ is free and 
 	\[
@@ -129,7 +130,7 @@ Some exercises:
 
 \begin{exercise}
     Let $R$ be a principal domain 
-    and $M$ and $N$ be free $R$-modules. Prove that 
+    and $M$ and $N$ be finitely generated free $R$-modules. Prove that 
     $M\simeq N$ if and only if $\rank(M)=\rank(N)$. 	
 \end{exercise}
 
@@ -206,15 +207,10 @@ If $M\simeq N$, then $T(M)\simeq T(N)$.
 Prove that $T(\bigoplus_{i\in I}M_i)\simeq \bigoplus_{i\in I}T(M_i)$.
 \end{exercise}
 
-\begin{exercise}
-\label{xca:free}
-    Let $R$ be a principal domain and $M$ be an $R$-module. Prove that
-    if $M$ is finitely generated and $S\subseteq M$ is a free submodule such that
-    $M/S$ is torsion-free, then $M$ is free.
-\end{exercise}
-
-The torsion generalizes the concept of elements of finite order in abelian groups. For example, 
- $T(\Z/n)=\Z/n$, $T(\Q)=\{0\}$ and
+The torsion generalizes the concept of elements of finite order
+in abelian groups. For example, considering the following groups
+as $\Z$-modules, $T(\Q)=\{0\}$, 
+ $T(\Z/n)=\Z/n$ for $n\geq1$, and 
  \[
  T(\Z\times\Z/3)\simeq T(\Z)\times T(\Z/3)\simeq \{0\}\times\Z/3\simeq\Z/3.
  \]
@@ -249,8 +245,8 @@ with
 
 We claim that 
 $V$ is a torsion module, that is $V=T(V)$. Let $n=\dim V$. If $v\in V$, 
-then $\{v,f(v),\dots,f^n(v)\}$ is linearly dependent, as it has 
-$n+1$ elements. In particular, there exist $a_0,\dots,a_n\in\R$ not all zero such that
+then $v,f(v),\dots,f^n(v)$ are linearly dependent,
+as there are $n+1$ vectors. In particular, there exist $a_0,\dots,a_n\in\R$ not all zero such that
 \[
 0=\sum_{i=0}^n a_if^i(v)=\left(\sum_{i=0}^n a_iX^i\right)\cdot v.
 \]
@@ -333,6 +329,13 @@ of the finitely generated free module $F$, so it is free by
 Theorem~\ref{thm:rango}. Since $M\simeq r\cdot M$, the module
 $M$ is free.
 \end{proof}
+
+\begin{exercise}
+\label{xca:free}
+    Let $R$ be a principal domain and $M$ be an $R$-module. Prove that
+    if $M$ is finitely generated and $S\subseteq M$ is a free submodule such that
+    $M/S$ is torsion-free, then $M$ is free.
+\end{exercise}
 
 % todo: explicar mejor la parte final
 
