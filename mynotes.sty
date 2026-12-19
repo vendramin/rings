@@ -327,9 +327,10 @@
 %\makeatother
 
 % ------------------------------------------------------------
-% Parts:  \part{Title}  ->  "Part <n>. Title" centred in the
-% header of its own page, and a "Part <n>  Title" line in the
-% table of contents (see "Table of contents" below).
+% Parts:  \part{Title} starts a new page with a tinted box (like the
+% abstract): a small teal "Part <n>" above the title in large bold.
+% It also adds a "Part <n>  Title" line to the table of contents
+% (see "Table of contents" below).
 % ------------------------------------------------------------
 \renewcommand{\thepart}{\arabic{part}}
 \makeatletter
@@ -339,8 +340,19 @@
   \global\mynotes@partsusedtrue
   \protected@xdef\mynotes@part{Part \thepart. \unexpanded{#1}}%
   \addcontentsline{toc}{part}{\protect\tocpart{\partname}{\thepart}{#1}}%
-  \thispagestyle{mypartpage}\markboth{}{}%
-  \ignorespaces}
+  \markboth{}{}%
+  \begin{tcolorbox}[sharp corners,boxrule=0pt,frame hidden,
+      colback=mnTint,boxsep=0pt,halign=center,
+      left=12pt,right=12pt,top=14pt,bottom=16pt,
+      before skip=0pt,after skip=0pt]
+    {\normalfont\mynotes@face\fontsize{10}{12}\selectfont
+     \color{mnTeal}\MakeUppercase{\partname}~\thepart\par}%
+    \vskip 6pt
+    {\normalfont\LARGE\bfseries\color{mnInk}#1\par}%
+  \end{tcolorbox}%
+  \par\nobreak
+  \vskip 1.6\linespacing\@plus .4\linespacing
+  \@afterindentfalse\@afterheading}
 
 % ------------------------------------------------------------
 % Table of contents
@@ -712,9 +724,8 @@ colframe=yellow!45!black]\begin{bxca}}{\end{bxca}\end{tcolorbox}}
 \else
   \fancypagestyle{firstpage}{}
 \fi
-\fancypagestyle{mypartpage}{%
-  \fancyhead[C]{\mynotes@small\bfseries\color{mnTeal}%
-    \mynotes@fit{.42\headwidth}{\mynotes@part}}}
+% Kept for old files that use \thispagestyle{mypartpage}.
+\fancypagestyle{mypartpage}{}
 \makeatother
 
 \endinput
